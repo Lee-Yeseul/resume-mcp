@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{name}} - 이력서</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 10pt;
+      line-height: 1.6;
+      color: #222;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .resume {
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 40px;
+    }
+
+    /* 헤더 */
+    header {
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #222;
+    }
+
+    header h1 {
+      font-size: 24pt;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .contact-info {
+      font-size: 9.5pt;
+      color: #555;
+    }
+
+    .contact-info a {
+      color: #555;
+      text-decoration: none;
+    }
+
+    /* 섹션 공통 */
+    section {
+      margin-bottom: 24px;
+      page-break-inside: avoid;
+    }
+
+    section h2 {
+      font-size: 13pt;
+      font-weight: 700;
+      margin-bottom: 12px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #ddd;
+      color: #111;
+    }
+
+    /* 지원동기 */
+    .motivation p {
+      font-size: 10pt;
+      line-height: 1.7;
+      color: #333;
+    }
+
+    /* 경력 */
+    .experience .entry {
+      margin-bottom: 16px;
+    }
+
+    .experience .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .experience .entry-header h3 {
+      font-size: 11pt;
+      font-weight: 600;
+    }
+
+    .experience .entry-header .period {
+      font-size: 9pt;
+      color: #777;
+    }
+
+    .experience .role {
+      font-size: 9.5pt;
+      color: #555;
+      margin-bottom: 4px;
+    }
+
+    .experience ul {
+      padding-left: 18px;
+      font-size: 9.5pt;
+    }
+
+    .experience li {
+      margin-bottom: 2px;
+    }
+
+    /* 프로젝트 */
+    .projects .entry {
+      margin-bottom: 16px;
+    }
+
+    .projects .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .projects .entry-header h3 {
+      font-size: 11pt;
+      font-weight: 600;
+    }
+
+    .projects .entry-header .period {
+      font-size: 9pt;
+      color: #777;
+    }
+
+    .projects .tech-stack {
+      font-size: 9pt;
+      color: #555;
+      margin-bottom: 4px;
+    }
+
+    .projects ul {
+      padding-left: 18px;
+      font-size: 9.5pt;
+    }
+
+    .projects li {
+      margin-bottom: 2px;
+    }
+
+    /* 스킬 */
+    .skills .skill-group {
+      margin-bottom: 8px;
+    }
+
+    .skills .skill-category {
+      font-weight: 600;
+      font-size: 9.5pt;
+      display: inline;
+    }
+
+    .skills .skill-items {
+      font-size: 9.5pt;
+      color: #444;
+      display: inline;
+    }
+
+    /* 학력 */
+    .education .entry {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .education .school-info {
+      font-size: 10pt;
+    }
+
+    .education .period {
+      font-size: 9pt;
+      color: #777;
+    }
+
+    .education .note {
+      font-size: 9pt;
+      color: #777;
+    }
+
+    /* 자격증 */
+    .certifications .entry {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+      font-size: 9.5pt;
+    }
+
+    .certifications .date {
+      font-size: 9pt;
+      color: #777;
+    }
+
+    /* 인쇄 */
+    @media print {
+      body {
+        font-size: 10pt;
+      }
+
+      .resume {
+        padding: 0;
+      }
+
+      section {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="resume">
+    <header>
+      <h1>{{name}}</h1>
+      <div class="contact-info">{{contact}}</div>
+    </header>
+
+    {{#if motivation}}
+    <section class="motivation">
+      <h2>지원동기</h2>
+      {{{motivation}}}
+    </section>
+    {{/if}}
+
+    {{#if experience_html}}
+    <section class="experience">
+      <h2>경력</h2>
+      {{{experience_html}}}
+    </section>
+    {{/if}}
+
+    {{#if projects_html}}
+    <section class="projects">
+      <h2>프로젝트</h2>
+      {{{projects_html}}}
+    </section>
+    {{/if}}
+
+    {{#if skills_html}}
+    <section class="skills">
+      <h2>기술 스택</h2>
+      {{{skills_html}}}
+    </section>
+    {{/if}}
+
+    {{#if education_html}}
+    <section class="education">
+      <h2>학력</h2>
+      {{{education_html}}}
+    </section>
+    {{/if}}
+
+    {{#if certifications_html}}
+    <section class="certifications">
+      <h2>자격증</h2>
+      {{{certifications_html}}}
+    </section>
+    {{/if}}
+  </div>
+</body>
+</html>
